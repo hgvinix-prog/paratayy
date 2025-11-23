@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Meu Amor ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background animado */
+.bg-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #667eea 100%);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Partículas flutuantes */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+}
+
+/* Container principal */
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+/* Título principal minimalista */
+#secretButton {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 700;
+  text-align: center;
+  margin-top: 100px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #fff 0%, #f0f0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.4s ease;
+  user-select: none;
+  letter-spacing: -2px;
+}
+
+#secretButton:hover {
+  transform: scale(1.02);
+  letter-spacing: 2px;
+  filter: drop-shadow(0 0 30px rgba(255,255,255,0.5));
+}
+
+/* DICA SECRETA minimalista */
+.hint {
+  text-align: center;
+  margin: 40px auto;
+  padding: 0;
+  max-width: 500px;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  font-weight: 300;
+  letter-spacing: 1px;
+  animation: fadeIn 3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.6; }
+}
+
+/* CARROSSEL DE FOTOS MODERNO */
+.carousel-section {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 20px;
+  position: relative;
+}
+
+.carousel-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 50px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  opacity: 0.9;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-slide {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-slide.active {
+  z-index: 3;
+  transform: scale(1) translateX(0);
+  opacity: 1;
+  filter: brightness(1);
+}
+
+.carousel-slide.prev {
+  z-index: 2;
+  transform: scale(0.85) translateX(-60%);
+  opacity: 0.5;
+  filter: brightness(0.6);
+}
+
+.carousel-slide.next {
+  z-index: 2;
+  transform: scale(0.85) translateX(60%);
+  opacity: 0.5;
+  filter: brightness(0.6);
+}
+
+.carousel-slide.hidden {
+  opacity: 0;
+  transform: scale(0.7);
+  z-index: 1;
+}
+
+/* Controles do carrossel */
+.carousel-controls {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.carousel-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+
+.carousel-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+/* Indicadores */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.indicator {
+  width: 40px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.indicator.active {
+  background: rgba(255,255,255,0.9);
+  width: 60px;
+}
+
+/* Modals minimalistas */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.modal-bg.show {
+  display: flex;
+  opacity: 1;
+}
+
+.modal {
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 50px;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 30px;
+  text-align: center;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-bg.show .modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.modal p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  opacity: 0.8;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.modal button {
+  margin: 10px;
+  padding: 15px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 300;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+
+.modal button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.modal button.primary {
+  background: white;
+  color: black;
+  border: none;
+}
+
+.modal button.primary:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Modal +18 */
+#modal18 .image-container {
+  width: 100%;
+  max-width: 450px;
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+#modal18 img {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
+}
+
+/* Textão minimalista */
+.textao {
+  margin-top: 100px;
+  padding: 60px 40px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 2;
+  font-size: 1.1rem;
+  font-weight: 300;
+  opacity: 0.9;
+  margin-bottom: 100px;
+}
+
+.textao h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 3px;
+  margin-bottom: 50px;
+  opacity: 0.9;
+}
+
+.textao p {
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .carousel-container {
+    height: 400px;
+  }
+  
+  .carousel-slide {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .carousel-slide.prev {
+    transform: scale(0.7) translateX(-80%);
+  }
+  
+  .carousel-slide.next {
+    transform: scale(0.7) translateX(80%);
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .textao {
+    padding: 40px 25px;
+    font-size: 1rem;
+  }
+  
+  .modal {
+    padding: 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Background animado -->
+<div class="bg-gradient"></div>
+
+<!-- Partículas animadas -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <!-- Título secreto -->
+  <div id="secretButton">Feliz Aniversário Princesaa ❤️</div>
+
+  <!-- DICA SECRETA -->
+  <div class="hint">
+    desde 14 de novembro de 2025 ❤️
+  </div>
+
+  <!-- CARROSSEL DE FOTOS -->
+  <div class="carousel-section">
+    <h2>EU TE AMOO MUITO</h2>
+    <div class="carousel-container">
+      <div class="carousel-track">
+        <div class="carousel-slide active">
+          <img src="https://cdn.discordapp.com/attachments/1438779722451390605/1441708689361866772/IMG_1969.png?ex=6922c759&is=692175d9&hm=6fad5da555316b7f9f03e65ddecfad714ff6715bd3bdfbf54076c489ce652b58&" alt="Nós">
+        </div>
+        <div class="carousel-slide next">
+          <img src="https://cdn.discordapp.com/attachments/1438779722451390605/1441708689730834504/IMG_1968.png?ex=6922c759&is=692175d9&hm=a5f1c9661e4d958419fa2fcf3347172a7d8aa831cda7d75f67f978179eedbf0b&" alt="Nós">
+        </div>
+        <div class="carousel-slide hidden">
+          <img src="https://cdn.discordapp.com/attachments/1438779722451390605/1441708690108580021/IMG_1966.png?ex=6922c759&is=692175d9&hm=324843809f0c2b7f3558a8e9d91a59e9248a451d30e4c1a6e4940df0b2ebc82f&" alt="Nós">
+        </div>
+      </div>
+      
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">‹</button>
+        <button class="carousel-btn" onclick="nextSlide()">›</button>
+      </div>
+    </div>
+    
+    <div class="carousel-indicators">
+      <div class="indicator active" onclick="goToSlide(0)"></div>
+      <div class="indicator" onclick="goToSlide(1)"></div>
+      <div class="indicator" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 1 — Confirmação -->
+  <div class="modal-bg" id="modalConfirm">
+    <div class="modal">
+      <h2>Você descobriu</h2>
+      <p>Esse conteúdo é só seu princesa<br>Tem certeza que quer continuar?</p>
+      <button class="primary" onclick="openModal18()">Sim quero ver</button>
+      <button onclick="closeAllModals()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL +18 -->
+  <div class="modal-bg" id="modal18">
+    <div class="modal">
+      <h2>PARABENS VC ACHOU 😈</h2>
+      <div class="image-container">
+        <img src="https://cdn.discordapp.com/attachments/1271258024832663633/1442013750218719242/982a30e4-cd17-4524-b7b5-718b9bea5386.jpg?ex=6923e375&is=692291f5&hm=86de78e649a01876a5ada84e48049ab91593740bdbcd145609b6f8ee7f64cb03&" alt="Foto especial">
+      </div>
+      <button class="primary" onclick="closeAllModals()">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Textão romântico -->
+  <div class="textao">
+    <h2>PARA VC</h2>
+    <p>
+     Minha Deusa hoje é um dia mt especial pq é o niver da pessoa q virou meu mundinho inteiro e eu queria falar um
+      monte de coisa mesmo pq serio eu olho pra vc e fico pensando como tive tanta sorte na moral n curto muito falar 
+      essas coisas mas quando é sobre vc parece q tudo flui de um jeito diferente vc chegou do nada e virou tudo
+       q eu precisava sem eu nem perceber e hoje eu só agradeço por ter vc cmg
+    </p>
+
+    <p>
+     vc me faz bem de um jeito q eu nem sei explicar tipo tem dias q eu to meio mal e uma msg 
+     sua já muda tudo parece q acende algo em mim e eu fico feliz só por saber q tenho vc do meu lado
+      n é exagero é só a verdade mesmo vc é aquela pessoa q eu olho e penso mano eu quero isso pra minha vida 
+      pq vc é diferente vc é única vc é aquele tipo de pessoa rara q deixa tudo mais leve mais calmo mais bonito  
+    </p>
+
+    <p>
+      eu queria q vc soubesse q eu valorizo cada detalhe cada momento cada risadinha
+       boba cada conversa besta q a gente tem e cada coisa séria tbm pq com vc tudo faz sentido
+        eu gosto de como vc fala eu gosto de como vc ri eu gosto até das suas manias tudo em vc me faz sentir mais eu mais vivo  
+    </p>
+    <p>
+      eu sei q a gente ainda tem mt coisa pra viver junto e eu to ansioso por cada segundo
+       por cada aventura por cada desafio por cada conquista q a gente vai ter pq eu sei q com vc do meu lado
+        tudo fica mais fácil mais leve mais divertido eu quero ser seu parceiro de vida seu melhor amigo seu amor
+         seu tudo eu quero construir um futuro com vc cheio de amor de respeito de cumplicidade e de muita felicidade
+    </p>
+    e hoje principalmente eu quero q vc saiba q nn é só um parabéns é tipo um obrigado por existir obrigado por ser essa pessoa incrível
+     obrigado por ter me escolhido e por deixar eu ficar na sua vida eu prometo cuidar de vc
+      do jeitinho q vc merece eu prometo te apoiar e ser seu porto seguro pq vc já é o meu faz tempo
+
+      ESPERO Q VC TENHA UM DIA INCRÍVEL CHEIO DE AMOR DE ALEGRIA DE SURPRESAS BOAS PQ VC MERECE TUDO ISSO E MUITO MAIS
+     e eu fiz uma surpresa pra vc e espero q vc goste <br> TE AMO DEMAIS MINHA PRINCESA ❤️
+    <p>
+      Feliz aniversário princesa ❤️<br>
+      te amo mais do q eu demonstro e mais do q eu consigo escrever💞
+    
+    </p>
+  </div>
+
+  <!-- BOTÃO EXPLOSÃO DE CORAÇÕES -->
+  <div style="text-align: center; margin: 60px 0 100px 0;">
+    <button id="heartButton" style="
+      padding: 20px 50px;
+      font-size: 1.2rem;
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    " onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='scale(1.05)'" 
+       onmouseout="this.style.background='transparent'; this.style.transform='scale(1)'"
+       onclick="explodeHearts()">
+      CLIQUE AQUI ❤️
+    </button>
+  </div>
+</div>
+
+<!-- Container para corações voadores -->
+<div id="heartsContainer" style="position: fixed; inset: 0; pointer-events: none; z-index: 9999;"></div>
+
+<script>
+// Criar partículas flutuantes
+const particlesContainer = document.getElementById("particles");
+for (let i = 0; i < 80; i++) {
+  const particle = document.createElement("div");
+  particle.className = "particle";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDelay = Math.random() * 8 + "s";
+  particle.style.animationDuration = (Math.random() * 6 + 6) + "s";
+  particlesContainer.appendChild(particle);
+}
+
+// CARROSSEL
+let currentSlide = 0;
+const slides = document.querySelectorAll('.carousel-slide');
+const indicators = document.querySelectorAll('.indicator');
+const totalSlides = slides.length;
+
+function updateCarousel() {
+  slides.forEach((slide, index) => {
+    slide.classList.remove('active', 'prev', 'next', 'hidden');
+    
+    if (index === currentSlide) {
+      slide.classList.add('active');
+    } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+      slide.classList.add('prev');
+    } else if (index === (currentSlide + 1) % totalSlides) {
+      slide.classList.add('next');
+    } else {
+      slide.classList.add('hidden');
+    }
+  });
+  
+  indicators.forEach((indicator, index) => {
+    indicator.classList.toggle('active', index === currentSlide);
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  updateCarousel();
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+  updateCarousel();
+}
+
+function goToSlide(index) {
+  currentSlide = index;
+  updateCarousel();
+}
+
+// Auto-play do carrossel
+setInterval(nextSlide, 4000);
+
+// Controle dos modals
+const secretButton = document.getElementById("secretButton");
+const modalConfirm = document.getElementById("modalConfirm");
+const modal18 = document.getElementById("modal18");
+
+secretButton.addEventListener("click", () => {
+  modalConfirm.classList.add("show");
+});
+
+function openModal18() {
+  modalConfirm.classList.remove("show");
+  setTimeout(() => {
+    modal18.classList.add("show");
+  }, 300);
+}
+
+function closeAllModals() {
+  modalConfirm.classList.remove("show");
+  modal18.classList.remove("show");
+}
+
+// Fechar modal ao clicar fora
+[modalConfirm, modal18].forEach(modal => {
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeAllModals();
+    }
+  });
+});
+
+// EXPLOSÃO DE CORAÇÕES COM IMAGENS ALEATÓRIAS
+function explodeHearts() {
+  const heartsContainer = document.getElementById('heartsContainer');
+  const heartButton = document.getElementById('heartButton');
+  
+  // ADICIONE AQUI OS LINKS DAS SUAS PNGS DE CORAÇÃO
+  const heartImages = [
+    'https://cdn.discordapp.com/attachments/1271258024832663633/1441705166796623883/icons8-coracao-48.png?ex=6922c411&is=69217291&hm=8749b64ba3c5babfdea49eb98f6bb39acdf4b5049df93d72795af763e25e97ad&',
+    'https://cdn.discordapp.com/attachments/1271258024832663633/1441705166796623883/icons8-coracao-48.png?ex=6922c411&is=69217291&hm=8749b64ba3c5babfdea49eb98f6bb39acdf4b5049df93d72795af763e25e97ad&',
+    'https://cdn.discordapp.com/attachments/1271258024832663633/1441705166796623883/icons8-coracao-48.png?ex=6922c411&is=69217291&hm=8749b64ba3c5babfdea49eb98f6bb39acdf4b5049df93d72795af763e25e97ad&',
+    'https://cdn.discordapp.com/attachments/1271258024832663633/1441705166796623883/icons8-coracao-48.png?ex=6922c411&is=69217291&hm=8749b64ba3c5babfdea49eb98f6bb39acdf4b5049df93d72795af763e25e97ad&',
+    'https://cdn.discordapp.com/attachments/1271258024832663633/1441705166796623883/icons8-coracao-48.png?ex=6922c411&is=69217291&hm=8749b64ba3c5babfdea49eb98f6bb39acdf4b5049df93d72795af763e25e97ad&'
+  ];
+  
+  // Efeito no botão
+  heartButton.style.transform = 'scale(0.9)';
+  setTimeout(() => {
+    heartButton.style.transform = 'scale(1)';
+  }, 100);
+  
+  // Criar 30 corações explodindo
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('img');
+      
+      // ESCOLHER PNG ALEATÓRIO
+      const randomImage = heartImages[Math.floor(Math.random() * heartImages.length)];
+      heart.src = randomImage;
+      
+      // Posição inicial (centro do botão)
+      const buttonRect = heartButton.getBoundingClientRect();
+      const startX = buttonRect.left + buttonRect.width / 2;
+      const startY = buttonRect.top + buttonRect.height / 2;
+      
+      // Ângulo aleatório para explosão
+      const angle = (Math.random() * 360) * Math.PI / 180;
+      const distance = Math.random() * 300 + 200;
+      const endX = startX + Math.cos(angle) * distance;
+      const endY = startY + Math.sin(angle) * distance - 200;
+      
+      // Tamanho aleatório
+      const size = Math.random() * 50 + 40;
+      
+      // Rotação aleatória
+      const rotation = Math.random() * 720 - 360;
+      
+      // Estilos do coração
+      heart.style.cssText = `
+        position: fixed;
+        left: ${startX}px;
+        top: ${startY}px;
+        width: ${size}px;
+        height: ${size}px;
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0);
+        filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+      `;
+      
+      heartsContainer.appendChild(heart);
+      
+      // Animar
+      setTimeout(() => {
+        heart.style.left = endX + 'px';
+        heart.style.top = endY + 'px';
+        heart.style.opacity = '0';
+        heart.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(1)`;
+      }, 10);
+      
+      // Remover após animação
+      setTimeout(() => {
+        heart.remove();
+      }, 1600);
+    }, i * 30);
+  }
+  
+  // Frases aleatórias que aparecem
+  const frases = [
+    "EU TE AMOOO ❤️",
+    "VC É TUDO PRA MIM 💕",
+    "MEU AMOR ❤️",
+    "FELIZ ANIVERSÁRIO 🎂",
+    "MEU TUDO ❤️",
+    "VC É PERFEITA 👑",
+    "MINHA DEUSA ❤️",
+    "MINHA FUTURA ESPOSA ❤️",
+    "TE AMO DEMAIS 💕"
+  ];
+  
+  // Mostrar frase aleatória
+  const frase = document.createElement('div');
+  frase.textContent = frases[Math.floor(Math.random() * frases.length)];
+  frase.style.cssText = `
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 20px rgba(255,255,255,0.8);
+    pointer-events: none;
+    z-index: 10000;
+    transition: all 0.5s ease;
+    opacity: 0;
+  `;
+  
+  document.body.appendChild(frase);
+  
+  setTimeout(() => {
+    frase.style.transform = 'translate(-50%, -50%) scale(1)';
+    frase.style.opacity = '1';
+  }, 10);
+  
+  setTimeout(() => {
+    frase.style.transform = 'translate(-50%, -50%) scale(1.5)';
+    frase.style.opacity = '0';
+  }, 1000);
+  
+  setTimeout(() => {
+    frase.remove();
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
